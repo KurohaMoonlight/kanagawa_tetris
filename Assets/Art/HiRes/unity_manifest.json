@@ -1,0 +1,119 @@
+{
+  "engine": "Unity 2D (URP / Built-in)",
+  "recommended_import_settings": {
+    "tiles_ppu": 256,
+    "filter_mode": "Bilinear (or Trilinear with MipMaps ON for smooth downscaling)",
+    "compression": "High Quality (BC7 on Desktop / ASTC 4x4 on Mobile)",
+    "9slice_border_px": {
+      "panel_urushi_9slice_512.png": [
+        96,
+        96,
+        96,
+        96
+      ]
+    },
+    "sprite_mode_atlas": "Multiple (Grid By Cell Size: 256x256)"
+  },
+  "palette_hex": {
+    "urushi_deep": "#0A0B10",
+    "sumi_0": "#16161D",
+    "sumi_3": "#1F1F28",
+    "mica_mid": "#202432",
+    "wave_blue_1": "#223249",
+    "wave_blue_2": "#2D4F67",
+    "spring_blue": "#7FB4CA",
+    "wave_aqua": "#74CEC6",
+    "gold_amber": "#DCA561",
+    "gold_bright": "#E6C384",
+    "gold_shimmer": "#FFEEB2",
+    "gold_core": "#FFF4CE",
+    "sakura_crimson": "#D4305C",
+    "sakura_pink": "#FCB8D0",
+    "sakura_tip": "#FFF0F6",
+    "spring_jade": "#98BB6C",
+    "jade_bright": "#88CC86",
+    "surimi_orange": "#EB7855",
+    "cream_ivory": "#F0EBD7",
+    "muted_slate": "#98A0B4"
+  },
+  "assets": {
+    "tiles_256px": [
+      "Tiles_256px/tile_I_256.png",
+      "Tiles_256px/tile_O_256.png",
+      "Tiles_256px/tile_T_256.png",
+      "Tiles_256px/tile_S_256.png",
+      "Tiles_256px/tile_Z_256.png",
+      "Tiles_256px/tile_J_256.png",
+      "Tiles_256px/tile_L_256.png",
+      "Tiles_256px/tile_ghost_256.png",
+      "Tiles_256px/tile_garbage_256.png"
+    ],
+    "tiles_atlas_pot": {
+      "path": "Tiles_256px/tetromino_atlas_1024x1024_POT.png",
+      "cell_size": 256,
+      "grid": [
+        4,
+        4
+      ],
+      "order": [
+        "I",
+        "O",
+        "T",
+        "S",
+        "Z",
+        "J",
+        "L",
+        "ghost",
+        "garbage"
+      ]
+    },
+    "board_frame": {
+      "path": "UI/board_frame_10x20_1440x2720.png",
+      "inner_playfield": [
+        80,
+        80,
+        1280,
+        2560
+      ],
+      "cell_size": 128
+    },
+    "ui_panels": [
+      "UI/panel_urushi_9slice_512.png",
+      "UI/panel_next_hold_512.png",
+      "UI/panel_tanzaku_card_1024x320.png",
+      "UI/button_normal_768x192.png",
+      "UI/button_hover_768x192.png",
+      "UI/button_pressed_768x192.png",
+      "UI/grid_cell_256.png"
+    ],
+    "fx": {
+      "line_clear": {
+        "path": "FX/line_clear_4frames_1280x192.png",
+        "frame_size": [
+          1280,
+          192
+        ],
+        "frames": 4,
+        "layout": "vertical"
+      },
+      "particles": {
+        "path": "FX/particles_4x256_POT.png",
+        "frame_size": [
+          256,
+          256
+        ],
+        "frames": 4,
+        "names": [
+          "sunago_spark",
+          "sakura_petal",
+          "aqua_droplet",
+          "kintsugi_shard"
+        ]
+      }
+    },
+    "backgrounds": [
+      "Backgrounds/bg_kanagawa_sakura_2720x1530.png",
+      "Backgrounds/bg_kanagawa_sakura_1920x1080.png"
+    ]
+  }
+}
