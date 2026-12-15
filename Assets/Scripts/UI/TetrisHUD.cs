@@ -43,6 +43,15 @@ namespace KanagawaTetris.UI
                 gameManager = FindFirstObjectByType<GameManager>();
 
             BuildShapeLookup();
+            EnsureButtonSFX(pauseButton);
+            EnsureButtonSFX(primaryActionButton);
+            EnsureButtonSFX(restartButton);
+        }
+
+        private static void EnsureButtonSFX(Button button)
+        {
+            if (button != null && button.GetComponent<UIButtonSFX>() == null)
+                button.gameObject.AddComponent<UIButtonSFX>();
         }
 
         private void OnEnable()

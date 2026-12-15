@@ -46,6 +46,7 @@ namespace KanagawaTetris.Core
         private int _heldDir;
         private float _dasTimer;
         private float _arrTimer;
+        private bool _lastActionWasRotation;
 
         public bool AutoSpawnOnStart
         {
@@ -69,9 +70,14 @@ namespace KanagawaTetris.Core
         public Vector2Int CurrentPosition => _position;
         public int CurrentRotation => _rotationIndex;
         public bool HasActivePiece => _hasActivePiece;
+        public bool LastLockWasHardDrop { get; private set; }
+        public bool LastLockWasTSpin { get; private set; }
 
         public event Action<TetrominoType> OnPieceLocked;
         public event Action OnPieceHardDropped;
+        public event Action OnPieceMoved;
+        public event Action OnPieceRotated;
+        public event Action OnPieceSoftDropped;
         public event Action OnTopOut;
 
         private void Awake()
@@ -142,6 +148,7 @@ namespace KanagawaTetris.Core
             _stepTimer = 0f;
             _lockTimer = 0f;
             _lockResets = 0;
+            _lastActionWasRotation = false;
 
             if (board == null || !board.IsValidPosition(_currentType, _position, _rotationIndex))
             {
@@ -167,6 +174,7 @@ namespace KanagawaTetris.Core
                 return false;
 
             _position = target;
+            _lastActionWasRotation = false;
             if (translation.y < 0)
             {
                 _lockTimer = 0f;
@@ -177,6 +185,8 @@ namespace KanagawaTetris.Core
             }
 
             RefreshVisuals();
+            if (translation.x != 0)
+                OnPieceMoved?.Invoke();
             return true;
         }
 
@@ -196,8 +206,10 @@ namespace KanagawaTetris.Core
                 {
                     _position = candidate;
                     _rotationIndex = newRotation;
+                    _lastActionWasRotation = true;
                     ResetLockDelayIfGrounded();
                     RefreshVisuals();
+                    OnPieceRotated?.Invoke();
                     return true;
                 }
             }
@@ -213,10 +225,11 @@ namespace KanagawaTetris.Core
             while (board.IsValidPosition(_currentType, _position + Vector2Int.down, _rotationIndex))
             {
                 _position += Vector2Int.down;
+                _lastActionWasRotation = false;
             }
 
             OnPieceHardDropped?.Invoke();
-            LockCurrentPiece();
+            LockCurrentPiece(fromHardDrop: true);
         }
 
         private void HandleHorizontalInput()
@@ -330,7 +343,10 @@ namespace KanagawaTetris.Core
                 if (_stepTimer >= activeInterval)
                 {
                     _stepTimer = 0f;
-                    TryMove(Vector2Int.down);
+                    if (TryMove(Vector2Int.down) && softDropping)
+                    {
+                        OnPieceSoftDropped?.Invoke();
+                    }
                 }
             }
         }
@@ -346,10 +362,13 @@ namespace KanagawaTetris.Core
             }
         }
 
-        private void LockCurrentPiece()
+        private void LockCurrentPiece(bool fromHardDrop = false)
         {
             if (!_hasActivePiece || board == null)
                 return;
+
+            LastLockWasHardDrop = fromHardDrop;
+            LastLockWasTSpin = CheckTSpin();
 
             TetrominoType lockedType = _currentType;
             board.LockPiece(_currentType, _position, _rotationIndex);
@@ -362,6 +381,29 @@ namespace KanagawaTetris.Core
             {
                 SpawnNextPiece();
             }
+        }
+
+        private bool CheckTSpin()
+        {
+            if (_currentType != TetrominoType.T || !_lastActionWasRotation || board == null)
+                return false;
+
+            int occupiedCorners = 0;
+            Vector2Int[] corners =
+            {
+                _position + new Vector2Int(-1, -1),
+                _position + new Vector2Int(1, -1),
+                _position + new Vector2Int(-1, 1),
+                _position + new Vector2Int(1, 1)
+            };
+
+            for (int i = 0; i < corners.Length; i++)
+            {
+                if (board.IsCellOccupied(corners[i]))
+                    occupiedCorners++;
+            }
+
+            return occupiedCorners >= 3;
         }
 
         private void RefreshVisuals()

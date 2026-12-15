@@ -37,10 +37,12 @@ namespace KanagawaTetris.Core
 
         private TetrominoType? _holdType;
         private bool _canHold = true;
+        private int _comboCount;
 
         public int Score { get; private set; }
         public int Lines { get; private set; }
         public int Level { get; private set; } = 1;
+        public int ComboCount => _comboCount;
         public GameState State { get; private set; } = GameState.Ready;
         public TetrominoType? HoldType => _holdType;
         public bool CanHold => _canHold;
@@ -49,6 +51,10 @@ namespace KanagawaTetris.Core
         public event Action<int, int, int> OnStatsChanged;
         public event Action<GameState> OnStateChanged;
         public event Action<IReadOnlyList<int>> OnLinesCleared;
+        public event Action<int, int, bool> OnLineClearScored;
+        public event Action<int> OnLevelUp;
+        public event Action OnPieceHeld;
+        public event Action OnTSpin;
         public event Action<TetrominoType?, bool> OnHoldChanged;
         public event Action<IReadOnlyList<TetrominoType>> OnNextQueueChanged;
 
@@ -136,6 +142,7 @@ namespace KanagawaTetris.Core
             Level = 1;
             _holdType = null;
             _canHold = true;
+            _comboCount = 0;
             _nextQueueBuffer.Clear();
 
             if (board != null)
@@ -168,6 +175,7 @@ namespace KanagawaTetris.Core
             Level = 1;
             _holdType = null;
             _canHold = true;
+            _comboCount = 0;
 
             if (board != null)
                 board.ClearBoard();
@@ -230,6 +238,7 @@ namespace KanagawaTetris.Core
             }
 
             OnHoldChanged?.Invoke(_holdType, _canHold);
+            OnPieceHeld?.Invoke();
             return true;
         }
 
@@ -238,11 +247,23 @@ namespace KanagawaTetris.Core
             if (State != GameState.Playing || board == null)
                 return;
 
+            bool isTSpin = activePiece != null && activePiece.LastLockWasTSpin;
+            if (isTSpin)
+            {
+                OnTSpin?.Invoke();
+            }
+
             int cleared = board.ClearFullLines(_clearedRowsBuffer);
             if (cleared > 0)
             {
+                _comboCount++;
                 ApplyLineClearScoring(cleared);
                 OnLinesCleared?.Invoke(_clearedRowsBuffer);
+                OnLineClearScored?.Invoke(cleared, _comboCount, isTSpin);
+            }
+            else
+            {
+                _comboCount = 0;
             }
 
             _canHold = true;
@@ -283,6 +304,7 @@ namespace KanagawaTetris.Core
                 _ => 800 + (clearedCount - 4) * 200
             };
 
+            int prevLevel = Level;
             Score += basePoints * Level;
             Lines += clearedCount;
             Level = 1 + (Lines / Mathf.Max(1, linesPerLevel));
@@ -291,6 +313,10 @@ namespace KanagawaTetris.Core
                 activePiece.StepInterval = CalculateStepInterval(Level);
 
             OnStatsChanged?.Invoke(Score, Lines, Level);
+            if (Level > prevLevel)
+            {
+                OnLevelUp?.Invoke(Level);
+            }
         }
 
         private float CalculateStepInterval(int level)

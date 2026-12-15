@@ -1,0 +1,147 @@
+{
+  "theme": "Lunula Tetris Audio Pack \u2014 Kanagawa, Urushi Wood, Koto, Rin Bell & Taiko",
+  "format": "48 kHz, 16-bit Stereo PCM WAV (normalized, zero-click)",
+  "unity_import_recommendations": {
+    "short_sfx_gameplay_ui": {
+      "load_type": "Decompress On Load",
+      "compression_format": "PCM (or ADPCM for mobile)",
+      "preload_audio_data": true
+    },
+    "line_clear_fanfares": {
+      "load_type": "Compressed In Memory",
+      "compression_format": "Vorbis (Quality 85%)"
+    },
+    "bgm": {
+      "load_type": "Streaming",
+      "compression_format": "Vorbis (Quality 75%)"
+    }
+  },
+  "files": [
+    {
+      "path": "SFX/Gameplay/sfx_move.wav",
+      "duration_ms": 45.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_rotate.wav",
+      "duration_ms": 110.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_soft_drop.wav",
+      "duration_ms": 42.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_hard_drop.wav",
+      "duration_ms": 320.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_lock.wav",
+      "duration_ms": 110.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_hold.wav",
+      "duration_ms": 350.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_tspin.wav",
+      "duration_ms": 650.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/LineClear/sfx_line_clear_1.wav",
+      "duration_ms": 550.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/LineClear/sfx_line_clear_2.wav",
+      "duration_ms": 720.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/LineClear/sfx_line_clear_3.wav",
+      "duration_ms": 920.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/LineClear/sfx_tetris_4.wav",
+      "duration_ms": 1450.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Combo/sfx_combo_1.wav",
+      "duration_ms": 480.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Combo/sfx_combo_2.wav",
+      "duration_ms": 480.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Combo/sfx_combo_3.wav",
+      "duration_ms": 480.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Combo/sfx_combo_4.wav",
+      "duration_ms": 480.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Combo/sfx_combo_5.wav",
+      "duration_ms": 480.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_level_up.wav",
+      "duration_ms": 1250.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/Gameplay/sfx_game_over.wav",
+      "duration_ms": 2100.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/UI/sfx_ui_hover.wav",
+      "duration_ms": 30.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/UI/sfx_ui_click.wav",
+      "duration_ms": 180.0,
+      "sample_rate": 48000,
+      "channels": 2
+    },
+    {
+      "path": "SFX/UI/sfx_pause.wav",
+      "duration_ms": 320.0,
+      "sample_rate": 48000,
+      "channels": 2
+    }
+  ]
+}

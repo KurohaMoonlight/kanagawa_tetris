@@ -4821,6 +4821,80 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &479739681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 479739683}
+  - component: {fileID: 479739682}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &479739682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479739681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf14313e7155e8458611df412402f86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KanagawaTetris.Audio.KanagawaAudioController
+  gameManager: {fileID: 7042162}
+  activePiece: {fileID: 1148454018}
+  sfxSource: {fileID: 0}
+  uiSource: {fileID: 0}
+  sfxVolume: 0.85
+  uiVolume: 0.8
+  moveVolumeScale: 0.55
+  softDropVolumeScale: 0.45
+  moveClip: {fileID: 8300000, guid: 2e8338b7e4f82ba4093cac087fc60a67, type: 3}
+  rotateClip: {fileID: 8300000, guid: e602b023132df624187feff40625f561, type: 3}
+  softDropClip: {fileID: 8300000, guid: 0d6ed641ef09aed43b9bcb40a18e4a21, type: 3}
+  hardDropClip: {fileID: 8300000, guid: 735ea0190fc4bf54593217192af80c9e, type: 3}
+  lockClip: {fileID: 8300000, guid: 3a8a98a56d2946b419784f77d3be0753, type: 3}
+  holdClip: {fileID: 8300000, guid: 6f85b35d73e20414b8c7322edb4f5a15, type: 3}
+  tspinClip: {fileID: 8300000, guid: 063f70b3894858f4ab2c28f173c3d660, type: 3}
+  levelUpClip: {fileID: 8300000, guid: 630ead73cd49ff6479c5155c5086baad, type: 3}
+  gameOverClip: {fileID: 8300000, guid: 00bf7bc3ff9f9004aa23f4bfaf8f964a, type: 3}
+  lineClear1Clip: {fileID: 8300000, guid: 0afc53a42b7e96b4d822560ce44a6bf5, type: 3}
+  lineClear2Clip: {fileID: 8300000, guid: 3cff201f6484e484bb1f2829e1503ed7, type: 3}
+  lineClear3Clip: {fileID: 8300000, guid: a4d47b627b72ec74fb091f0fd5033aa9, type: 3}
+  tetris4Clip: {fileID: 8300000, guid: fbcc9616238534c438fcb7483676811a, type: 3}
+  comboClips:
+  - {fileID: 8300000, guid: 3c4de8c91ca3d1b4db551c7093792873, type: 3}
+  - {fileID: 8300000, guid: a561d9bd6ec112c4abbf323ed41571bc, type: 3}
+  - {fileID: 8300000, guid: 2ce94db906ff0ab458210ee4213571c9, type: 3}
+  - {fileID: 8300000, guid: a0b4b15d851f83347a784adb7a10be7b, type: 3}
+  - {fileID: 8300000, guid: 271cf6d44dfab8d478eaf500b930a73f, type: 3}
+  uiHoverClip: {fileID: 8300000, guid: 4a71c87c253cb5047bff685cd29e2ce9, type: 3}
+  uiClickClip: {fileID: 8300000, guid: 58cd47b3bdeb3084cbe9fc96d9176856, type: 3}
+  pauseClip: {fileID: 8300000, guid: 7446d7b79ae4eb64e8315363fce9c2da, type: 3}
+--- !u!4 &479739683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 479739681}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &483152202
 GameObject:
   m_ObjectHideFlags: 0
@@ -22397,3 +22471,4 @@ SceneRoots:
   - {fileID: 197640640}
   - {fileID: 289419851}
   - {fileID: 1565226167}
+  - {fileID: 479739683}
